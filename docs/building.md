@@ -51,7 +51,7 @@ No Windows or Linux computer? [`build.yml`](../.github/workflows/build.yml) make
 
 1. For a new version, raise `version` in `package.json` and upload that change. Otherwise the current release's files are replaced.
 2. Open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
-3. When it's done, the files are on the **Releases** page, on the right side of the project's front page.
+3. When it's done, the files are on the **Releases** page, on the right side of the project's front page. Only the newest release is kept; older ones are deleted.
 4. Make the `.dmg` on a Mac and add it to the same release with **Edit**.
 
 A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux, which is why the `.dmg` isn't made there.
