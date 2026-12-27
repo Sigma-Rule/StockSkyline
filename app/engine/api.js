@@ -83,6 +83,7 @@ export const scan = ({ symbols, rules = [], indicators = {}, tf = "1D" }) => map
 export const calendar = () => data.economicCalendar();
 export const earnings = (days) => info.earnings(days);
 export const dividends = (days) => info.dividends(days);
+export const isIndex = (symbol) => data.isIndex(symbol);
 export const news = (symbol) => info.news(symbol);
 export const financials = (symbol, frequency) => info.financials(symbol, frequency);
 

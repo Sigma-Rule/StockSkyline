@@ -135,6 +135,11 @@ test("screener and scan work", async () => {
   assert.equal(r.pass, true);
 });
 
+test("an index is known as one, so the planner never offers shares of it", async () => {
+  for (const id of ["NSE:NIFTY", "BSE:SENSEX", "NSE:CNXIT", "NSE:INDIAVIX", "YAHOO:^FTSE", "US:^DJI", "MOEX:IMOEX"]) assert.equal(await api.isIndex(id), true, id);
+  for (const id of ["NSE:RELIANCE", "NSE:NIFTYBEES", "US:SPY", "US:AAPL", "BINANCE:BTCUSDT", "MOEX:SBER"]) assert.equal(await api.isIndex(id), false, id);
+});
+
 test("symbols that could reshape a web address are refused", async () => {
   for (const s of ["", "BINANCE:BTC&interval=1m", "US:../../admin", ":::", "A B?C", "x".repeat(80)]) await assert.rejects(api.candles(s, "1D"), undefined, s);
   await assert.rejects(api.candles("BTCUSDT", "banana"));

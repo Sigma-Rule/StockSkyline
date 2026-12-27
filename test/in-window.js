@@ -65,6 +65,13 @@
     for (const b of document.querySelectorAll("[data-tab]")) { b.click(); await wait(120); }
     return seen;
   });
+  // The first chart is the Nifty, an index. The planner must not offer shares of it.
+  await step("planner", async () => {
+    $('#rail [data-ws="planner"]').click();
+    const said = (await until(() => $("#plOut .empty b"))).textContent;
+    $("#rail button").click();
+    return said;
+  });
   await step("tabs", async () => [...document.querySelectorAll("[data-tab]")].map((b) => b.textContent.trim()));
   await step("refused", async () => {
     const no = (p) => p.then(() => "ALLOWED", () => "refused");

@@ -71,6 +71,7 @@ test("the real window", { timeout: 200000 }, async () => {
     assert.equal(log.tabs.some((t) => /paper|trading/i.test(t)), false, "the app has no paper trading");
     assert.deepEqual(log["own indicator"], [["alert-signals.js", "ema-ribbon-squeeze.js", "trend-signals.js", "zz-test.js"], "custom:zz-test", true, 3, false]);
     assert.equal(log.pages.length, 6);
+    assert.match(log.planner, /is an index, so it has no shares to buy/);
     assert.deepEqual([...new Set(log.refused)], ["refused"]);
     if (!process.env.CI) assert.deepEqual(log["full screen"], [true, false]); // rented test computers may have no real screen
     assert.ok(log.minimised.counted >= log.minimised.seconds - 2, `counted ${log.minimised.counted} of ${log.minimised.seconds} seconds while minimised`);

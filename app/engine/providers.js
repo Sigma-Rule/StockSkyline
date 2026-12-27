@@ -772,6 +772,8 @@ async function derivCandles(ticker, tf, limit) {
 const MOEX_ISS = "http://iss.moex.com/iss/engines/stock/markets";
 const MOEX_NATIVE = { "1m": 1, "10m": 10, "1h": 60, "1D": 24 };
 const MOEX_INDICES = new Set(["IMOEX", "IMOEX2", "RTSI", "MOEXBC", "MOEX10", "RGBI", "MCFTR"]);
+/** True for an index such as Nifty or ^FTSE: it has a price, but no shares anyone can buy. */
+export const isIndex = (id) => india.isIndex(id) || /:\^/.test(id) || (id.startsWith("MOEX:") && MOEX_INDICES.has(id.slice(5)));
 const MOEX_PAGE = 500; // ISS's most candles per request
 // Moscow is UTC+3 all year. Daily bars keep their date at midnight UTC, like the other feeds.
 const parseMoex = (j, daily) =>

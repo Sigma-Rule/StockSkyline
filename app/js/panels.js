@@ -779,7 +779,7 @@ export function initPanels(app) {
       <h4>Money</h4><div class="row-flex">${num("initialCapital", "Starting capital")}${num("positionPct", "Position size %")}${num("feePct", "Fee % per side")}${num("slippagePct", "Slippage % per side")}${num("spreadPct", "Spread % (bid to ask)")}<button class="btn small" id="tSpread" title="Read the live bid and ask (crypto)">Live spread</button></div>
       <h4>Fills inside a bar</h4><div class="row-flex"><label class="field">Stops and targets<select class="in" data-s="intrabar">${[
         ["worst", "Stop first when a bar touches both (cautious)"],
-        ["ohlc", "TradingView's path: open, nearer extreme, far extreme, close"],
+        ["ohlc", "Open, nearer extreme, far extreme, close"],
         ["magnifier", "Bar magnifier: real lower-timeframe bars inside each bar"],
       ]
         .map(([v, t]) => `<option value="${v}"${tState.settings.intrabar === v ? " selected" : ""}>${t}</option>`)

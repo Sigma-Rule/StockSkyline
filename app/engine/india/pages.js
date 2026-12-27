@@ -67,7 +67,9 @@ export function optionNames() {
 export async function options(name = "NIFTY", expiry) {
   need();
   const t = String(name).toUpperCase(), o = india.options(t);
-  if (!o) throw bad(404, `${t.slice(0, 30)} has no options on NSE`);
+  // The options file arrives a little after the share files. Until then nobody knows what has options.
+  if (!o && !india.store.fo) throw bad(503, "Option prices are still loading. Try again in a moment.");
+  if (!o) throw bad(404, `${t.slice(0, 30)} has no futures or options on NSE.`);
   const expiries = Object.keys(o.ch), x = expiries.includes(expiry) ? expiry : expiries[0];
   const id = india.lookup(t) || `NSE:${t}`;
   const out = { t, id, name: india.nameOf(id) || t, kind: o.kind, day: o.day, spot: o.spot, lot: o.lot, fut: o.fut, expiries, x, rows: o.ch[x], source: "eod",

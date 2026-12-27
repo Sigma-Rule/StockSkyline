@@ -88,7 +88,7 @@ const about = () => box(`About ${NAME}`, `<h1>${NAME}</h1><p class="lead">Versio
     <p class="fine" style="margin-top:20px">Prices come from public sources (Yahoo Finance, NSE, BSE, Nasdaq, Binance and others), each under its own terms. They can be late, wrong or stop working. Use them for your own personal study only; don't pass them on.</p>
     <p class="fine">Nothing here is financial advice, and the app can't place orders.</p>
     <p class="fine" data-credit>Charts are drawn with ${CREDIT}</p>
-    <p class="fine">${NAME} is based on Quant Terminal, © 2026 Lewis Jackson, MIT licence. It isn't affiliated with or endorsed by TradingView, Inc., NSE or BSE.</p>`, 420);
+    <p class="fine">${NAME} isn't affiliated with or endorsed by TradingView, Inc., NSE or BSE.</p>`, 420);
 $(".brand").onclick = about;
 
 // ---------- the window ----------
