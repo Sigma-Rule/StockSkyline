@@ -14,7 +14,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["app", "dmg", "nsis", "deb", "rpm", "appimage"],
+    "targets": ["app", "dmg", "nsis", "deb", "rpm"],
     "category": "Finance",
     "copyright": "MIT licence. See Licences in the app.",
     "shortDescription": "Indian and US markets on your desktop",

@@ -12,7 +12,7 @@ const isOpen = () => (windows
   : spawnSync("pgrep", ["-x", "stockskyline"]).status === 0);
 const NEEDS = mac ? "It also needs Apple's free Command Line Tools:  xcode-select --install"
   : windows ? "It also needs Microsoft's free C++ Build Tools: https://visualstudio.microsoft.com/visual-cpp-build-tools/"
-  : "It also needs your system's window tools. On Ubuntu or Debian:  sudo apt install build-essential libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev patchelf";
+  : "It also needs your system's window tools. On Ubuntu or Debian:  sudo apt install build-essential libwebkit2gtk-4.1-dev librsvg2-dev libxdo-dev libssl-dev";
 
 if (!upToDate()) {
   if (run("cargo", ["--version"], { quiet: true }) !== 0)

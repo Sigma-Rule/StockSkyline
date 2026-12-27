@@ -28,7 +28,6 @@ export function fingerprint(dir = root) {
 }
 const noteFile = (dir) => path.join(release(dir), "built-from.txt");
 export const noteBuild = (print, dir = root) => fs.writeFileSync(noteFile(dir), print);
-export const forgetBuild = (dir = root) => fs.rmSync(noteFile(dir), { force: true });
 /** True when the app has been built from the code as it is now. */
 export const upToDate = (system = process.platform, dir = root) =>
   fs.existsSync(builtApp(system, dir)) && fs.existsSync(noteFile(dir)) && fs.readFileSync(noteFile(dir), "utf8") === fingerprint(dir);
@@ -40,13 +39,6 @@ const env = { ...process.env, [pathName]: [process.env[pathName], ...usual].join
 /** Runs a program in the project's folder and gives its exit code (0 is good, null is not found). */
 export const run = (program, args, { quiet = false, extra = {}, shell = false } = {}) =>
   spawnSync(program, args, { cwd: root, stdio: quiet ? "ignore" : "inherit", shell, env: { ...env, ...extra } }).status;
-// Settings for the app that goes to other people. Rust normally writes the builder's own folder names, user
-// name included, into the app; this swaps them for a plain word. The parts are kept apart by an unprintable
-// mark instead of spaces, since a folder name can have a space in it.
-export const finished = {
-  CI: "true",
-  CARGO_ENCODED_RUSTFLAGS: [...(process.env.RUSTFLAGS || "").split(" ").filter(Boolean), `--remap-path-prefix=${os.homedir()}=/build`].join("\x1f"),
-};
 /** Runs a script with this same Node.js. */
 export const node = (script, args, options) => run(process.execPath, [script, ...args], options);
 /** Runs a script from the scripts folder. */
