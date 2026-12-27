@@ -11,16 +11,17 @@ export function planner(el, app, arg) {
   const indian = () => /^(NSE|BSE):/.test(sym), money = (v, d = 2) => (!Number.isFinite(v) ? "–" : indian() ? inr(v, d) : `${v < 0 ? "−" : ""}$${Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d })}`);
   const tick = (v) => +(indian() ? Math.round(v / 0.05) * 0.05 : v).toFixed(2), over = () => (indian() ? S.rates[S.product] || {} : FREE), prod = () => (indian() ? S.product : "delivery"), derivative = () => indian() && /futures|options/.test(S.product);
 
-  let turn = 0;
+  let turn = 0, loading = false; // while a new share loads, the prices on the page still belong to the old one
   async function pick(s) {
     const mine = ++turn;
-    sym = s; info = quote = null;
+    sym = s; info = quote = null; loading = true;
+    if ($("#plOut", el)) out();
     const [a, b, c] = await Promise.allSettled([api.quotes([s]), indian() ? api.indiaStock(s) : null, api.isIndex(s)]);
     if (mine !== turn || dead) return;
     quote = a.value?.[s]; info = b.value || null; index = !!c.value;
     if (!info?.row?.atr) try { const b = (await api.candles(sym, "1D", 30)).candles, tr = b.slice(1).map((x, i) => Math.max(x.high, b[i].close) - Math.min(x.low, b[i].close)).slice(-14); info = { ...info, row: { ...info?.row, atr: (tr.reduce((p, v) => p + v, 0) / tr.length / b.at(-1).close) * 100 } }; } catch { /* no suggestion */ }
     if (mine !== turn || dead) return;
-    entry = tick(quote?.price ?? 0); suggest(); derivative() ? lotSize() : draw();
+    loading = false; entry = tick(quote?.price ?? 0); suggest(); derivative() ? lotSize() : draw();
   }
   const gap = () => entry * ((info?.row?.atr || 2) / 100) * 1.5;
   const suggest = () => { stop = tick(entry - side * gap()); target = tick(entry + side * gap() * 2); };
@@ -61,6 +62,7 @@ export function planner(el, app, arg) {
   function out() {
     const box = $("#plOut", el);
     const say = (title, text) => { box.innerHTML = `<section class="box"><div class="empty"><b>${title}</b>${text}</div></section>`; };
+    if (loading) return say("Getting the price…", "");
     if (index && !derivative()) return say(`${esc(info?.name || quote?.name || ticker(sym))} is an index, so it has no shares to buy.`, indian() ? "Type a share on the left, or choose Futures or Options under How you'll trade it." : "Type a share on the left.");
     if (derivative() && !lots) return say(esc(why), lots === null ? "" : `Type another one on the left${index ? "" : ", or choose Delivery or Intraday"}.`);
     const bad = !(entry > 0) ? "Enter a price to buy or sell at." : !(stop > 0) || side * (entry - stop) <= 0 ? `The stop loss has to be ${side > 0 ? "below" : "above"} your entry price.` : target > 0 && side * (target - entry) <= 0 ? `The target has to be ${side > 0 ? "above" : "below"} your entry price.` : !(S.capital > 0) || !(S.riskPct > 0) ? "Enter your money and how much of it you'd risk." : null;
