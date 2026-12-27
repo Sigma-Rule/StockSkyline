@@ -90,6 +90,6 @@ StockSkyline is for personal study and education. Nothing in it is financial adv
 
 StockSkyline is an independent project. It isn't affiliated with or endorsed by TradingView, NSE, BSE, Yahoo or any other price source.
 
-## Licence and credits
+## Licence
 
-[MIT](LICENSE). Based on Quant Terminal by Lewis Jackson (MIT). Charts are drawn with [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts) (Apache 2.0), © TradingView, Inc. [https://www.tradingview.com/](https://www.tradingview.com/). See [`NOTICE`](NOTICE) for the full credits.
+[MIT](LICENSE). Third-party notices are in [NOTICE](NOTICE).
