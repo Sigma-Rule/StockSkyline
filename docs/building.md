@@ -45,16 +45,17 @@ Each system makes its own kind of file, in `src-tauri/target/release/bundle/`:
 
 There is no AppImage. It would have to carry a whole web browser engine inside, which makes it over 80 MB instead of 4 MB.
 
-## Make the Windows and Linux files on GitHub
+## Make a new release on GitHub
 
-No Windows or Linux computer? [`build.yml`](../.github/workflows/build.yml) makes those files on GitHub's computers. It never starts by itself:
+[`build.yml`](../.github/workflows/build.yml) makes the files for all three systems on GitHub's computers:
 
-1. For a new version, raise `version` in `package.json` and upload that change. Otherwise the current release's files are replaced.
-2. Open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
+1. Raise `version` in `package.json` as part of a pull request.
+2. Merge it. The build starts by itself and takes about 10 minutes.
 3. When it's done, the files are on the **Releases** page, on the right side of the project's front page. Only the newest release is kept; older ones are deleted.
-4. Make the `.dmg` on a Mac and add it to the same release with **Edit**.
 
-A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux, which is why the `.dmg` isn't made there.
+A merge that doesn't change `package.json` starts nothing. To make the current version's files again, open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
+
+A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux.
 
 ## Commands
 
