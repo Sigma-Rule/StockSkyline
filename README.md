@@ -41,7 +41,7 @@ Each system makes its own kind of file, in `src-tauri/target/release/bundle/`:
 
 1. Open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
 2. When it's done, open that run. The files are at the bottom of the page, for 14 days.
-3. To offer them for download, open **Releases**, then **Draft a new release**, type a new tag such as `v1.0.0` and publish it. GitHub makes the Windows and Linux files and adds them to that release. Add the Mac `.dmg` from your own Mac. The version shown in the app is the one in `package.json`.
+3. To offer them for download, open **Releases**, then **Draft a new release**. Type a new tag such as `v1.0.0`, add those files and the `.dmg` from your own Mac, and publish it. The version shown in the app is the one in `package.json`.
 
 A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux, which is why the `.dmg` isn't made there.
 
