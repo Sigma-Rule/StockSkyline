@@ -25,6 +25,7 @@ import {
   magnifierTf,
 } from "../lib/backtest.js";
 import { parseTf } from "../lib/series.js";
+import { chartLocale } from "../lib/look.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const LW = window.LightweightCharts;
@@ -990,6 +991,7 @@ export function initPanels(app) {
       },
       rightPriceScale: { borderVisible: false },
       timeScale: { borderVisible: false },
+      localization: { locale: chartLocale(navigator.language) },
     });
     const eq = equityChart.addSeries(LW.AreaSeries, {
       lineColor: "#2962ff",

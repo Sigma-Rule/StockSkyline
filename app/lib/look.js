@@ -11,6 +11,15 @@ export const LOOK_DEFAULTS = {
   countdown: true,
 };
 
+// The chart engine stops drawing if the computer's language isn't one it knows. Some Linux computers just say "C".
+export function chartLocale(language) {
+  try {
+    return Intl.getCanonicalLocales(language)[0] || "en-US";
+  } catch {
+    return "en-US";
+  }
+}
+
 const HEX = /^#[0-9a-f]{6}$/i;
 const GRIDS = ["both", "vert", "horz", "none"];
 

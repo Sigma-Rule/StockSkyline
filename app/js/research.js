@@ -2,6 +2,7 @@
 import { api, esc, fmtPct, ticker, exchange } from "./api.js";
 import { seasonals } from "../lib/seasonals.js";
 import { rupees } from "../lib/india.js";
+import { chartLocale } from "../lib/look.js";
 
 const LW = window.LightweightCharts;
 const css = (n) =>
@@ -112,6 +113,7 @@ export async function renderSeasonals(el, app, opts = {}) {
       tickMarkFormatter: (t) => md(t),
     },
     localization: {
+      locale: chartLocale(navigator.language),
       timeFormatter: (t) => md(t),
       priceFormatter: (p) => `${p >= 0 ? "+" : ""}${p.toFixed(1)}%`,
     },

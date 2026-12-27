@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chartLook } from '../app/lib/look.js';
+import { chartLocale, chartLook } from '../app/lib/look.js';
 import { readFileSync } from 'node:fs';
 
 const theme = { up: '#089981', down: '#f23645', bg: '#131722' };
@@ -31,6 +31,15 @@ test('bad values fall back instead of breaking the chart', () => {
   assert.equal(l.bg, '#131722');
   assert.equal(l.vertGrid && l.horzGrid, true);
   assert.equal(chartLook({ grid: 'none' }, theme).vertGrid, false);
+});
+
+test("every chart gets a language it can use, also on a computer that says C", () => {
+  assert.equal(chartLocale("en-IN"), "en-IN");
+  for (const odd of ["C", "", undefined, "en_US.UTF-8"]) assert.equal(chartLocale(odd), "en-US");
+  for (const f of ["chart", "panels", "research"]) {
+    const src = readFileSync(new URL(`../app/js/${f}.js`, import.meta.url), "utf8");
+    assert.equal(src.split("LW.createChart(").length, src.split("locale: chartLocale(").length, `${f}.js draws a chart without a checked language`);
+  }
 });
 
 test("TradingView is credited under About, as the chart engine's licence asks (its NOTICE file)", () => {

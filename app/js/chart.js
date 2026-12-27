@@ -16,7 +16,7 @@ import {
 } from "../lib/series.js";
 import { DrawingLayer, TOOL_BY_ID, constrain45, snapToOHLC } from "./drawings.js";
 import { VolumeProfile, SessionVolumeProfile, RangeVolumeProfile } from "./volume-profile.js";
-import { chartLook } from "../lib/look.js";
+import { chartLocale, chartLook } from "../lib/look.js";
 import { viewRange } from "../lib/view.js";
 import { BandFill } from "../lib/band-fill.js";
 
@@ -196,7 +196,7 @@ export class ChartPane {
         timeVisible: true,
         secondsVisible: false,
       },
-      localization: { priceFormatter: (p) => fmtPrice(p) },
+      localization: { locale: chartLocale(navigator.language), priceFormatter: (p) => fmtPrice(p) },
     });
     this.chart.subscribeCrosshairMove((p) => this.onCrosshair(p));
     this.chart.subscribeClick((p) => {
