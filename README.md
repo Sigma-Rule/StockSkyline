@@ -37,11 +37,13 @@ Each system makes its own kind of file, in `src-tauri/target/release/bundle/`:
 | Windows | `.exe` |
 | Linux | `.deb`, `.rpm` and `.AppImage` |
 
-**All of them at once, on GitHub.** When this project is on GitHub, [`build.yml`](.github/workflows/build.yml) tests the app and makes every file on GitHub's own Mac, Windows and Linux computers:
+**No Windows or Linux computer? GitHub can make those files.** [`build.yml`](.github/workflows/build.yml) tests the app on GitHub's own Windows and Linux computers and makes the files there. It never starts by itself:
 
-1. Upload the project. Each upload to the main branch starts a build. It takes about half an hour.
-2. Open the **Actions** tab, then the newest run. The files are at the bottom of that page.
-3. To offer them for download, open **Releases**, then **Draft a new release**, type a new tag such as `v1.0.0` and publish it. The files are made again and added to that release by themselves. The version shown in the app is the one in `package.json`.
+1. Open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
+2. When it's done, open that run. The files are at the bottom of the page, for 14 days.
+3. To offer them for download, open **Releases**, then **Draft a new release**, type a new tag such as `v1.0.0` and publish it. GitHub makes the Windows and Linux files and adds them to that release. Add the Mac `.dmg` from your own Mac. The version shown in the app is the one in `package.json`.
+
+A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux, which is why the `.dmg` isn't made there.
 
 ## Before you give it to other people
 

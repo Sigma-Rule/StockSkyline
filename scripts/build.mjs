@@ -1,18 +1,15 @@
 // npm run build: makes the installer for the computer it runs on (a DMG on a Mac, an EXE on Windows, and
-// deb, rpm and AppImage files on Linux). Rust normally writes the builder's own folder names, user name
-// included, into the app; this swaps them for a plain word, since the app goes to other people.
+// deb, rpm and AppImage files on Linux).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { NAME, builtApp, fingerprint, noteBuild, root as project, tauri } from "./shared.mjs";
+import { NAME, builtApp, fingerprint, finished, noteBuild, root as project, tauri } from "./shared.mjs";
 
 const root = path.join(project, "src-tauri"), print = fingerprint(), mac = process.platform === "darwin", args = process.argv.slice(2);
 const wanted = args.indexOf("--bundles"), dmg = mac && (wanted < 0 || args[wanted + 1].split(",").includes("dmg"));
 if (dmg) wanted < 0 ? args.push("--bundles", "app") : (args[wanted + 1] = "app");
-// Kept apart by an unprintable mark instead of spaces, since a folder name can have a space in it.
-const flags = [...(process.env.RUSTFLAGS || "").split(" ").filter(Boolean), `--remap-path-prefix=${os.homedir()}=/build`].join("\x1f");
-const status = tauri(["build", ...args], { extra: { CI: "true", CARGO_ENCODED_RUSTFLAGS: flags } });
+const status = tauri(["build", ...args], { extra: finished });
 if (status !== 0) process.exit(status ?? 1);
 if (fs.existsSync(builtApp())) noteBuild(print);
 
