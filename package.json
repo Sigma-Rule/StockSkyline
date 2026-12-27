@@ -1,0 +1,24 @@
+{
+  "name": "stockskyline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "StockSkyline: Indian and US markets in one small desktop app.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "test:live": "node --test test/live.mjs",
+    "test:window": "node scripts/test-window.mjs",
+    "icons": "node scripts/logo/draw.mjs",
+    "installer-art": "node scripts/logo/installer.mjs",
+    "licences": "node scripts/licences.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

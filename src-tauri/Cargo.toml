@@ -1,0 +1,46 @@
+[package]
+name = "stockskyline"
+version = "0.0.0" # the app's real version is in package.json
+description = "Indian and US markets in one small desktop app"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls-webpki-roots", "rustls-tls-native-roots", "http2", "gzip", "brotli", "deflate", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+percent-encoding = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", features = ["NSProcessInfo", "NSString", "NSData", "NSError"] }
+objc2-app-kit = { version = "0.3", features = ["NSImage", "NSWindow", "NSView", "NSResponder", "NSLayoutConstraint"], optional = true }
+objc2-web-kit = { version = "0.3", features = ["WKWebView", "WKSnapshotConfiguration", "block2", "objc2-app-kit"], optional = true }
+block2 = { version = "0.6", optional = true }
+
+[features]
+# Only for automatic tests: runs a script in the window and writes what it reports to a file.
+selftest = ["dep:objc2-app-kit", "dep:objc2-web-kit", "dep:block2"]
+
+# Unpacking saved market days is very slow without this, even in a test build.
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

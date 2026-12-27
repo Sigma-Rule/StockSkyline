@@ -1,0 +1,15 @@
+StockSkyline is based on Quant Terminal.
+Copyright (c) 2026 Lewis Jackson. MIT licence (see LICENSE).
+
+The charts are drawn with
+TradingView Lightweight Charts™
+Copyright (c) 2025 TradingView, Inc. https://www.tradingview.com/
+(app/vendor/lightweight-charts.standalone.production.js), licensed under the Apache License 2.0
+(app/vendor/lightweight-charts.LICENSE). The app shows this notice and link under About.
+
+StockSkyline is an independent project. It is not affiliated with, endorsed by,
+or connected to TradingView, Inc., NSE or BSE. "TradingView" is a trademark of TradingView, Inc.
+
+Market data comes from public endpoints of NSE, BSE, Yahoo Finance, Nasdaq, Binance,
+Coinbase, Kraken, Forex Factory and others, each under its own terms. Use it for your own
+personal analysis. Nothing in this software is financial advice.
