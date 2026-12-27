@@ -13,7 +13,7 @@ Free, with no account and no adverts.
 ![MIT licence](https://img.shields.io/badge/licence-MIT-089981)
 ![Download size under 4 MB](https://img.shields.io/badge/download-under%204%20MB-f7a600)
 
-[**Download**](../../releases/latest) · [User guide](docs/user-guide.md) · [Build it yourself](docs/building.md)
+[**Download**](https://github.com/Sigma-Rule/StockSkyline/releases/latest) · [User guide](docs/user-guide.md) · [Build it yourself](docs/building.md)
 
 <img src="docs/images/charts.png" alt="The Charts page: a daily Nifty 50 chart with a moving average, RSI and a watchlist">
 
@@ -21,7 +21,7 @@ Free, with no account and no adverts.
 
 ## Download
 
-Get the file for your computer from the [**latest release**](../../releases/latest).
+Get the file for your computer from the [**latest release**](https://github.com/Sigma-Rule/StockSkyline/releases/latest).
 
 | Your computer | File | Size |
 |---|---|---|
