@@ -1,7 +1,7 @@
 # Makes the Windows, Mac and Linux files on GitHub's computers and puts them on the Releases page.
 # It starts when a change to package.json reaches main, which is where the version number is. So merging a
-# pull request that raises the version makes a new release, and every other merge starts nothing: a private
-# project has a limited amount of free time each month. You can also start it by hand: Actions tab, "Run workflow".
+# pull request that raises the version makes a new release, and every other merge starts nothing.
+# You can also start it by hand: Actions tab, "Run workflow".
 # The release is named after that version. Only the newest one is kept: older ones are deleted once the new files are up.
 name: Build StockSkyline
 on:
@@ -26,7 +26,7 @@ jobs:
           - { os: windows-latest, name: Windows, bundles: nsis }
           - { os: ubuntu-24.04, name: Linux, bundles: "deb,rpm" }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25 # a build that hangs must not eat the free time
+    timeout-minutes: 25 # stops a build that hangs
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

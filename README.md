@@ -84,6 +84,10 @@ It works out which system you're on, builds the app and opens it. [Building Stoc
 | [Custom indicators](docs/custom-indicators.md) | Writing your own indicator |
 | [Building](docs/building.md) | Running from the code, making the installers, the code layout |
 
+## Help out
+
+Found a bug or have an idea? Open an [issue](https://github.com/Sigma-Rule/StockSkyline/issues). To change the code, read [Helping with StockSkyline](CONTRIBUTING.md) first. For a security problem, follow [SECURITY.md](SECURITY.md) instead of posting it publicly.
+
 ## Disclaimer
 
 StockSkyline is for personal study and education. Nothing in it is financial advice or a recommendation to buy or sell. Each price source has its own terms, and using this app doesn't give you permission to pass its prices on.

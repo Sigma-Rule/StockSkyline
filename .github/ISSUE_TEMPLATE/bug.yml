@@ -1,0 +1,29 @@
+name: Something isn't working
+description: Tell us about a bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out your holdings, access tokens and data keys, and check your screenshots for them too.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you do, what did you expect, and what happened instead? For a wrong price, name the share and say where you saw the right one.
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options: [Windows, Mac, Ubuntu / Debian / Mint, Fedora, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: StockSkyline version
+      description: Click the logo at the top left to see it.
+      placeholder: 1.0.2
+    validations:
+      required: true

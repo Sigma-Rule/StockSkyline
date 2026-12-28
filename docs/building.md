@@ -3,7 +3,7 @@
 - [What you need](#what-you-need)
 - [Run it](#run-it)
 - [Make the installer](#make-the-installer)
-- [Make the Windows and Linux files on GitHub](#make-the-windows-and-linux-files-on-github)
+- [Make a new release on GitHub](#make-a-new-release-on-github)
 - [Commands](#commands)
 - [The code](#the-code)
 - [Before you share your own version](#before-you-share-your-own-version)
@@ -54,8 +54,6 @@ There is no AppImage. It would have to carry a whole web browser engine inside, 
 3. When it's done, the files are on the **Releases** page, on the right side of the project's front page. Only the newest release is kept; older ones are deleted.
 
 A merge that doesn't change `package.json` starts nothing. To make the current version's files again, open the **Actions** tab, click **Build StockSkyline**, then **Run workflow**.
-
-A private project gets a limited amount of free build time each month. A public one has no limit. GitHub's Macs use that time up about ten times as fast as Linux.
 
 ## Commands
 
